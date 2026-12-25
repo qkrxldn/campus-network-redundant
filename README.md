@@ -161,3 +161,14 @@ campus-network-redundant/
     ├── 12-failover-uplink.png
     ├── 13-failover-core-link.png
     └── 14-failover-sw-f1-spof.png
+```
+
+## Known Limitations & Next Steps
+
+This lab focuses on basic redundancy and failover (`T1–T5`, `F1–F5`). A few limitations remain as areas to learn and improve next:
+
+* **Access Switch SPOF:** `SW-F1` and `SW-F2` are single switches, so if one fails, PCs connected to it lose connectivity.
+* **Single Links Between Cores:** `Gi0/1` (Trunk) and `Fa0/2` (Routed L3) are single links. Adding redundant links (`EtherChannel`) would improve resilience.
+* **Single Simulated ISP:** Both `R1` and `R2` connect to the same `ISP` router in this lab.
+* **Guest ACL Scope:** `GUEST_RESTRICT` currently blocks VLANs 10, 20, and 30 only, not the `10.0.x.x` link subnets.
+* **Basic Security Not Added Yet:** Passwords (`enable secret`), `SSH`, and shutting down unused ports are not configured yet.
